@@ -3,9 +3,9 @@
 	--accent-color: #710b05;  /* could also be coded #800 */
 	--gradient-color: #f6bb73;
 
-	--light_menu: white;
-	--mid_menu: antiquewhite;
-	--dark_menu: black;
+	--light-menu: white;
+	--mid-menu: antiquewhite;
+	--dark-menu: black;
 }
 
 /* reset */
@@ -131,15 +131,16 @@ footer {
 
 /* styles for the menu */
 .menu {
-	display: flex;
+	display: none;
+	flex-direction: column;
 	flex-wrap: wrap;
 	position: absolute;
+	top: 100%;
 	left: 0;
 	background-color: var(--accent-color);
-	width: 40%;
-	display: none;
+	width: min(16rem, 80vw);
+	z-index: 10;
 	& li { 
-		flex-basis: 20%; 
 		text-align: center;
 	}
 }
@@ -178,11 +179,11 @@ footer {
 		margin: 0 2px 2px 0;
 	}
 	& a:link, a:visited { 
-		color: var(--light_menu);
+		color: var(--light-menu);
 	}
 	& a:hover, a:focus, a.current {
-		background-color: var(--mid_menu);
-		color: var(--dark_menu);
+		background-color: var(--mid-menu);
+		color: var(--dark-menu);
 	}
 	& ul {
 		list-style-type: none;
@@ -192,34 +193,32 @@ footer {
 }
 
 .submenu {
-	position: absolute;
-	top: 0;
-	top: 100%;
-	width: 100%;
-	display: none;
-	& small { margin-left: .25em; }
-
+	position: relative;
+	& > a::after {
+		content: " \25B6";
+		margin-left: .25em;
+	}
 }
 
 .dropdown {
 	position: absolute;
+	top: 100%;
 	left: 0;
 	right: 0;
 	background-color: var(--accent-color);
-	color: var(--light_menu);
+	color: var(--light-menu);
 	display: none;
 	& > li a { margin: 0 2px 2px; }
 }
 
-.submenu:hover > .dropdown {
+.submenu:hover > .dropdown,
+.submenu:focus-within > .dropdown {
 	display: block;
 }
 .submenu li a {
     margin: 2px;
 }
-.menu li:has(.submenu) > a::after {
-    content: " \25B6";
-}
+
 .menu > li:first-child a { margin-left: 0; }
 .menu > li:last-child a { margin-right: 0; }
 
@@ -243,7 +242,9 @@ footer {
     }
     .menu {
         display: flex;
+        flex-direction: row;
         position: relative;
+        top: auto;
         width: 100%;
         & > li:first-child a {
             margin-left: 0;
